@@ -1,4 +1,4 @@
-public class Test {
+public class test {
     public static void main(String[] args) {
         // Bug 1: String comparison using ==
         String str = "hello";
