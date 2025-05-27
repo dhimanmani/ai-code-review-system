@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@preline/preline@2.0.0/dist/preline.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="h-full bg-gray-50 dark:bg-gray-900 transition-colors duration-300">
+    <div class="flex h-full">
+        <!-- Sidebar -->
+        <div class="hs-overlay hs-overlay-open:translate-x-0 -translate-x-full transition-all duration-300 transform hidden fixed top-0 left-0 bottom-0 z-[60] w-64 bg-white border-r border-gray-200 pt-7 pb-10 overflow-y-auto scrollbar-y dark:scrollbar-y dark:bg-gray-800 dark:border-gray-700 lg:block lg:translate-x-0 lg:right-auto lg:bottom-0" role="navigation" aria-label="Main navigation">
+            <div class="px-6">
+                <div class="flex items-center justify-between">
+                    <h1 class="text-xl font-bold text-gray-800 dark:text-white">
+                        <span class="text-primary-600">AI</span> Code Review
+                    </h1>
+                </div>
+            </div>
+
+            <nav class="p-6 w-full flex flex-col flex-wrap">
+                <ul class="space-y-1.5">
+                    <li>
+                        <a class="flex items-center gap-x-3 py-2 px-2.5 bg-primary-50 text-sm text-primary-600 rounded-lg hover:bg-primary-100 dark:bg-gray-900 dark:text-white" href="#" aria-current="page">
+                            <i class="fas fa-code text-primary-600" aria-hidden="true"></i>
+                            Code Review
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-x-3 py-2 px-2.5 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900" href="#">
+                            <i class="fas fa-history" aria-hidden="true"></i>
+                            History
+                        </a>
+                    </li>
+                    <li>
+                        <a class="flex items-center gap-x-3 py-2 px-2.5 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900" href="#">
+                            <i class="fas fa-cog" aria-hidden="true"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+
+                <div class="mt-auto pt-10">
+                    <div class="hs-tooltip inline-block w-full">
+                        <button type="button" id="theme-toggle" class="hs-tooltip-toggle w-full flex items-center gap-x-3.5 py-2 px-2.5 text-sm text-gray-700 rounded-lg hover:bg-gray-100 dark:text-gray-400 dark:hover:bg-gray-900" aria-label="Toggle dark mode">
+                            <i class="fas fa-moon dark:hidden" aria-hidden="true"></i>
+                            <i class="fas fa-sun hidden dark:block" aria-hidden="true"></i>
+                            <span class="hs-tooltip-content hs-tooltip-shown:opacity-100 hs-tooltip-shown:visible opacity-0 transition-opacity inline-block absolute invisible z-10 py-1 px-2 bg-gray-900 text-xs font-medium text-white rounded shadow-sm dark:bg-slate-700" role="tooltip">
+                                Toggle dark mode
+                            </span>
+                            <span class="ml-auto">Dark Mode</span>
+                        </button>
+                    </div>
+                </div>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="w-full lg:pl-64">
+            <!-- Header -->
+            <header class="sticky top-0 z-40 flex items-center justify-between h-16 px-4 bg-white border-b border-gray-200 dark:bg-gray-800 dark:border-gray-700">
+                <div class="flex items-center">
+                    <button type="button" class="lg:hidden text-gray-500 hover:text-gray-600 dark:text-gray-400 dark:hover:text-gray-300" data-hs-overlay="#docs-sidebar" aria-label="Toggle navigation">
+                        <i class="fas fa-bars" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <div class="hs-dropdown relative inline-flex">
+                        <button id="hs-dropdown-with-icons" type="button" class="hs-dropdown-toggle py-2 px-3 inline-flex justify-center items-center gap-2 rounded-md border font-medium bg-white text-gray-700 shadow-sm align-middle hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-white focus:ring-primary-600 transition-all text-sm dark:bg-gray-800 dark:hover:bg-slate-800 dark:border-gray-700 dark:text-gray-400 dark:hover:text-white dark:focus:ring-offset-gray-800" aria-label="User menu">
+                            <span class="text-gray-600 dark:text-gray-400">John Doe</span>
+                            <i class="fas fa-chevron-down text-xs text-gray-400" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Content -->
+            <main class="p-6">
+                <div class="flex flex-col lg:flex-row gap-6">
+                    <!-- Code Editor Section -->
+                    <div class="lg:w-1/2">
+                        <div class="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                            <div class="p-4">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h2 class="text-lg font-semibold text-gray-800 dark:text-white">Code Editor</h2>
+                                    <div class="flex space-x-2">
+                                        <select id="language-selector" class="hs-selector-disabled:opacity-50 hs-selector-disabled:pointer-events-none py-2 px-3 pe-9 block w-full border-gray-200 rounded-lg text-sm focus:border-primary-500 focus:ring-primary-500 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-gray-400 dark:focus:ring-gray-600" aria-label="Select programming language">
+                                            <option selected>JavaScript</option>
+                                            <option>Python</option>
+                                            <option>Java</option>
+                                            <option>C++</option>
+                                        </select>
+                                        <button type="button" class="upload-btn py-2 px-3 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg border border-gray-200 bg-white text-gray-800 shadow-sm hover:bg-gray-50 disabled:opacity-50 disabled:pointer-events-none dark:bg-slate-900 dark:border-gray-700 dark:text-white dark:hover:bg-gray-800 dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600" aria-label="Upload code file">
+                                            <i class="fas fa-upload" aria-hidden="true"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="code-editor-wrapper">
+                                    <pre><code id="code-input" class="language-javascript" contenteditable="true" role="textbox" aria-label="Code editor" spellcheck="false"></code></pre>
+                                </div>
+                                <div class="mt-4 flex justify-end">
+                                    <button id="analyze-btn" type="button" class="py-2 px-3 inline-flex items-center gap-x-2 text-sm font-semibold rounded-lg border border-transparent bg-primary-600 text-white hover:bg-primary-700 disabled:opacity-50 disabled:pointer-events-none dark:focus:outline-none dark:focus:ring-1 dark:focus:ring-gray-600" aria-label="Analyze code">
+                                        <i class="fas fa-search" aria-hidden="true"></i>
+                                        Analyze Code
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Results Section -->
+                    <div class="lg:w-1/2">
+                        <div class="bg-white border border-gray-200 rounded-xl shadow-sm dark:bg-gray-800 dark:border-gray-700">
+                            <div class="p-4">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h2 class="text-lg font-semibold text-gray-800 dark:text-white">Review Results</h2>
+                                    <div class="flex items-center">
+                                        <span class="text-xs font-medium me-2 px-2.5 py-0.5 rounded-full bg-primary-100 text-primary-800 dark:bg-primary-900 dark:text-primary-300" role="status" aria-live="polite">
+                                            <span id="issue-count">0</span> issues found
+                                        </span>
+                                    </div>
+                                </div>
+                                <div id="results-container" class="space-y-4" role="region" aria-label="Analysis results">
+                                    <div class="text-center py-10">
+                                        <i class="fas fa-code text-4xl text-gray-300 dark:text-gray-600 mb-3" aria-hidden="true"></i>
+                                        <p class="text-gray-500 dark:text-gray-400">Your code analysis results will appear here</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-java.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-cpp.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
